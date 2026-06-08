@@ -23,6 +23,24 @@
 // These sketches are tested with 2.0.4 ESP32 Arduino Core
 // https://github.com/espressif/arduino-esp32/releases/tag/2.0.4
 
+/*
+ * Proyecto: esp32_camera_brazo
+ * Descripción: Ejemplo de inferencia en dispositivo con una cámara ESP32 (AI-Thinker / ESP-EYE)
+ *              que clasifica imágenes usando un modelo exportado desde Edge Impulse
+ *              y mueve un servomotor según la etiqueta detectada (pila/papel/desconocido).
+ * Requisitos de hardware:
+ *  - Placa ESP32 con cámara (por ejemplo AI-Thinker ESP32-CAM con PSRAM)
+ *  - Servomotor conectado al pin definido en `SERVO_PIN` (por defecto GPIO 13)
+ *  - Fuente de alimentación estable para el servo (no alimentar desde el pin 5V de la placa si el consumo es alto)
+ * Dependencias (librerías):
+ *  - ESP32 Arduino core
+ *  - esp32-camera
+ *  - Edge Impulse SDK (ficheros de inferencia generados por Edge Impulse)
+ * Notas:
+ *  - Configure la placa en el IDE como "AI Thinker ESP32-CAM" o "ESP32 Wrover Module" y active PSRAM.
+ *  - El código maneja compatibilidad con cores Arduino-ESP32 v3.x (`ledcAttach`) y versiones previas.
+ */
+
 /* Includes ---------------------------------------------------------------- */
 #include <robotica-26A-esp32-cam_inferencing.h>
 #include "edge-impulse-sdk/dsp/image/image.hpp"
